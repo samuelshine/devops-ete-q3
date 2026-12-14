@@ -1,0 +1,37 @@
+# Name My Pet: Node.js app + MongoDB.
+# docker compose up -d   ->   http://localhost:8130
+name: name-my-pet
+
+services:
+  app:
+    image: samuelshine/name-my-pet:${APP_TAG:-1.1.0}
+    container_name: name-my-pet-app
+    ports:
+      - "8130:3000"                      # only the app is published to the host
+    environment:
+      MONGO_URL: mongodb://mongo:27017/namemypet   # "mongo" resolves on the private network
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [petnet]
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: name-my-pet-mongo
+    volumes:
+      - mongo-data:/data/db              # named volume: data survives container removal
+    networks: [petnet]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+networks:
+  petnet:
+    driver: bridge
+
+volumes:
+  mongo-data:

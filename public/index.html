@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>name my pet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>name<br>my pet</h1>
+    <p class="pitch">new pet, no name? drop ideas, upvote the best ones. the internet decides.</p>
+    <span class="tag" id="version">v—</span>
+  </header>
+
+  <form class="drop" id="form" autocomplete="off">
+    <label class="sr" for="name">pet name</label>
+    <input id="name" name="name" maxlength="24" placeholder="type a name… biscuit? mochi? sir fluffington?" required>
+    <div class="species" role="radiogroup" aria-label="species">
+      <label><input type="radio" name="species" value="cat" checked><span>🐱 cat</span></label>
+      <label><input type="radio" name="species" value="dog"><span>🐶 dog</span></label>
+      <label><input type="radio" name="species" value="other"><span>🦎 other</span></label>
+    </div>
+    <button type="submit">drop it</button>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+  <section id="podium" class="podium" hidden></section>
+
+  <section class="board">
+    <div class="board-head">
+      <h2>the board</h2>
+      <div class="sort" role="group" aria-label="sort names">
+        <button data-sort="top" aria-pressed="true">top</button>
+        <button data-sort="new" aria-pressed="false">new</button>
+      </div>
+    </div>
+    <ul id="names" class="names"></ul>
+  </section>
+
+  <footer class="status">
+    <span id="db">db: checking…</span>
+    <span id="host">container: —</span>
+    <span id="ver">version: —</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

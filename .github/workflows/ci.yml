@@ -1,0 +1,26 @@
+# Runs on every push (any branch) and on pull requests into main.
+name: name-my-pet CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Install, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Check the app builds
+        run: npm run build && cat dist/build-info.json
+      - name: Check the Docker image builds
+        run: docker build -t name-my-pet:ci --build-arg APP_VERSION=ci-${GITHUB_SHA::7} .
