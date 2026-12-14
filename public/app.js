@@ -47,6 +47,16 @@ document.querySelectorAll('.sort button').forEach((b) => b.addEventListener('cli
   loadNames();
 }));
 
+// podium: the three most-voted names
+window.renderPodium = (names) => {
+  const top = [...names].sort((a, b) => b.votes - a.votes).slice(0, 3);
+  const el = $('podium');
+  el.hidden = top.length < 3;
+  const medal = ['🥇', '🥈', '🥉'];
+  el.innerHTML = top.map((n, i) => `<div class="step step-${i + 1}"><span class="medal">${medal[i]}</span>
+    <b>${esc(n.name)}</b><span>${EMOJI[n.species]} ${n.votes} votes</span></div>`).join('');
+};
+
 loadNames().catch(() => { $('msg').textContent = 'the name database is not answering. refresh in a few seconds.'; });
 loadStatus();
 setInterval(() => { loadStatus(); loadNames().catch(() => {}); }, 5000);

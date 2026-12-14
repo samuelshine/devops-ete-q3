@@ -1,6 +1,6 @@
 {
   "name": "name-my-pet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Suggest and upvote pet names. Node.js + MongoDB, shipped with Docker Compose.",
   "main": "src/server.js",
   "scripts": {
